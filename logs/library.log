@@ -1,0 +1,36 @@
+[2026-07-09 14:38:40] ERROR Login DB error: Failed to find user admin
+[2026-07-09 14:38:58] ERROR Login DB error: Failed to find user librarian
+[2026-07-09 19:11:58] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:12:20] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:13:56] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:15:38] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:16:02] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:19:00] ERROR Login DB error: Failed to find user admin
+[2026-07-09 19:30:55] Login success: admin (ADMIN)
+[2026-07-09 19:30:55] Session started for User 'admin' (ADMIN) : System Administrator
+[2026-07-09 19:32:34] ERROR Invalid ISBN format: 21
+[2026-07-09 19:32:43] ERROR Invalid ISBN format: fds
+[2026-07-09 19:33:26] ERROR Available copies must not be greater than total copies.
+[2026-07-09 19:33:41] Book updated: id=4
+[2026-07-09 19:34:26] Login success: admin (ADMIN)
+[2026-07-09 19:34:27] Session started for User 'admin' (ADMIN) : System Administrator
+[2026-07-09 19:35:18] ERROR Invalid Libyan mobile number. Use 0912345678 or +218 91 234 5678.
+[2026-07-09 19:35:33] ERROR Invalid Libyan mobile number. Use 0912345678 or +218 91 234 5678.
+[2026-07-09 19:35:47] Member added: Abdulla (+218****5371)
+[2026-07-09 19:35:53] ERROR Invalid Libyan mobile number. Use 0912345678 or +218 91 234 5678.
+[2026-07-09 19:36:03] Member updated: id=1
+[2026-07-09 19:36:13] Member updated: id=2
+[2026-07-09 19:36:24] ERROR Invalid Libyan mobile number. Use 0912345678 or +218 91 234 5678.
+[2026-07-09 19:36:31] Member updated: id=3
+[2026-07-09 19:36:47] Member updated: id=1
+[2026-07-09 19:37:06] Book borrowed: 'Clean Code' by Ahmed, due 2026-07-23
+[2026-07-09 19:37:15] Book borrowed: 'Clean Code' by Bob Smith, due 2026-07-23
+[2026-07-09 19:38:13] Book returned: borrow_id=2 ('Clean Code')
+[2026-07-09 19:38:45] Books exported to CSV: logs\books_backup.csv
+[2026-07-09 19:41:30] Book added: Ragers (978-765839285)
+[2026-07-09 19:41:43] Book updated: id=6
+[2026-07-09 19:41:53] Book deleted: id=2
+[2026-07-09 19:42:47] ERROR Login failed: librarian
+[2026-07-09 19:43:01] Login success: librarian (LIBRARIAN)
+[2026-07-09 19:43:02] Session started for User 'librarian' (LIBRARIAN) : Jane Librarian
+[2026-07-09 19:43:46] Session ended for User 'librarian' (LIBRARIAN) : Jane Librarian
