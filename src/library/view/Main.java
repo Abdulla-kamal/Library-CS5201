@@ -3,7 +3,6 @@ package library.view;
 import library.util.BackgroundTask;
 
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 
 /**
  * Application entry point.
@@ -16,11 +15,7 @@ import javax.swing.UIManager;
 public class    Main {
 
     public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // The default Swing look and feel is still usable.
-        }
+        ModernTheme.install();
 
         SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
         Runtime.getRuntime().addShutdownHook(new Thread(BackgroundTask::shutdown));

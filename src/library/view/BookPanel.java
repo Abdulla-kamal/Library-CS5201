@@ -46,8 +46,8 @@ public class BookPanel extends JPanel {
     private int editingId = -1;  // -1 = adding, >= 0 = editing
 
     public BookPanel() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setLayout(new BorderLayout(14, 14));
+        setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
         add(buildSearchBar(), BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);
@@ -62,7 +62,7 @@ public class BookPanel extends JPanel {
     // ── Search bar ──────────────────────────────────────────────
 
     private JPanel buildSearchBar() {
-        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
 
         bar.add(new JLabel("Search:"));
         bar.add(txtSearch);

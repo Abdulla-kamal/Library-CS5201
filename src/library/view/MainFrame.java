@@ -22,9 +22,9 @@ public class MainFrame extends JFrame {
         super("Library Management System");
         this.currentUser = user;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(960, 640);
+        setSize(1180, 760);
         setLocationRelativeTo(null);
-        setMinimumSize(new Dimension(800, 500));
+        setMinimumSize(new Dimension(960, 620));
 
         initUI();
 
@@ -46,23 +46,27 @@ public class MainFrame extends JFrame {
     private void initUI() {
         // ── Top bar ──────────────────────────────────────────────
         JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setBackground(new Color(30, 60, 114));
-        topBar.setPreferredSize(new Dimension(0, 42));
+        topBar.setBackground(ModernTheme.SURFACE);
+        topBar.setPreferredSize(new Dimension(0, 76));
+        topBar.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, ModernTheme.BORDER),
+                BorderFactory.createEmptyBorder(0, 24, 0, 20)));
 
-        JLabel lblTitle = new JLabel("  Library Management System (CS5201)");
-        lblTitle.setFont(new Font("SansSerif", Font.BOLD, 16));
-        lblTitle.setForeground(Color.WHITE);
+        JLabel lblTitle = new JLabel("Libra");
+        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setForeground(ModernTheme.TEXT);
         topBar.add(lblTitle, BorderLayout.WEST);
 
-        JLabel lblUser = new JLabel("Logged in: " + currentUser.describe() + "  ");
-        lblUser.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        lblUser.setForeground(Color.LIGHT_GRAY);
+        JLabel lblUser = new JLabel(currentUser.getName() + "  ·  " + currentUser.getRole());
+        lblUser.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblUser.setForeground(ModernTheme.MUTED);
 
         JButton btnLogout = new JButton("Logout");
         btnLogout.setFocusPainted(false);
+        ModernTheme.styleSecondary(btnLogout);
         btnLogout.addActionListener(e -> logout());
 
-        JPanel sessionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 6));
+        JPanel sessionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 18));
         sessionPanel.setOpaque(false);
         sessionPanel.add(lblUser);
         sessionPanel.add(btnLogout);
@@ -70,20 +74,26 @@ public class MainFrame extends JFrame {
 
         // ── Tabbed pane ──────────────────────────────────────────
         JTabbedPane tabs = new JTabbedPane();
-        tabs.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        tabs.setTabPlacement(JTabbedPane.LEFT);
+        tabs.setFont(new Font("Segoe UI Semibold", Font.PLAIN, 14));
+        tabs.setBorder(BorderFactory.createEmptyBorder(16, 20, 20, 20));
+        tabs.putClientProperty("JTabbedPane.tabType", "card");
+        tabs.putClientProperty("JTabbedPane.tabsPopupPolicy", "never");
+        tabs.putClientProperty("JTabbedPane.scrollButtonsPolicy", "never");
 
-        tabs.addTab("Books",   new BookPanel());
-        tabs.addTab("Members", new MemberPanel());
-        tabs.addTab("Borrow / Return", new BorrowPanel());
-        tabs.addTab("Reports", new ReportPanel());
+        tabs.addTab("  Books",   new BookPanel());
+        tabs.addTab("  Members", new MemberPanel());
+        tabs.addTab("  Borrow / Return", new BorrowPanel());
+        tabs.addTab("  Reports", new ReportPanel());
         if (currentUser.isAdmin()) {
-            tabs.addTab("Admin", new AdminPanel());
+            tabs.addTab("  Admin", new AdminPanel());
         }
 
         // ── Layout ───────────────────────────────────────────────
         setLayout(new BorderLayout());
         add(topBar, BorderLayout.NORTH);
         add(tabs,  BorderLayout.CENTER);
+        ModernTheme.polish(tabs);
     }
 
     private void logout() {

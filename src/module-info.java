@@ -16,6 +16,7 @@ module library {
     requires java.sql;
     requires java.desktop;
     requires java.naming;       // some JDBC drivers use JNDI
+    requires com.formdev.flatlaf;
 
     // Export the entry-point package so java -m can find Main.
     exports library.view;

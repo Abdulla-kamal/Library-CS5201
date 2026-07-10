@@ -46,8 +46,8 @@ public class BorrowPanel extends JPanel {
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
     public BorrowPanel() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setLayout(new BorderLayout(14, 14));
+        setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
         add(buildBorrowForm(), BorderLayout.NORTH);
         add(new JScrollPane(table), BorderLayout.CENTER);

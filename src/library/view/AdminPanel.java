@@ -47,8 +47,8 @@ public class AdminPanel extends JPanel {
     private final JTextField txtPhone = new JTextField(18);
 
     public AdminPanel() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setLayout(new BorderLayout(14, 14));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         add(new JScrollPane(table), BorderLayout.CENTER);

@@ -19,7 +19,7 @@ Servlets or any web framework.
 
 - JDK 17 or newer
 - MySQL Server 8.0 or newer
-- MySQL Connector/J, already included as `lib/mysql-connector-j-9.7.0.jar`
+- MySQL Connector/J and FlatLaf, already included under `lib/`
 - IntelliJ IDEA or a terminal
 
 ## Database Setup
@@ -71,8 +71,8 @@ Librarians see only the normal library operation tabs.
 $classes = "build\classes"
 New-Item -ItemType Directory -Force $classes | Out-Null
 $files = Get-ChildItem -Recurse src -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -cp "lib\mysql-connector-j-9.7.0.jar;lib" -d $classes $files
-java -cp "$classes;lib\mysql-connector-j-9.7.0.jar;lib" library.view.Main
+javac --release 17 --module-path "lib\flatlaf-3.7.2.jar" -cp "lib\mysql-connector-j-9.7.0.jar;lib" -d $classes $files
+java -cp "$classes;lib\*;lib" library.view.Main
 ```
 
 ### macOS / Linux

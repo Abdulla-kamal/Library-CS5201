@@ -37,11 +37,11 @@ public class ReportPanel extends JPanel {
     private final JButton btnExportCsv      = new JButton("Export Books to CSV");
 
     public ReportPanel() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        setLayout(new BorderLayout(14, 14));
+        setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
         // Button bar
-        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
+        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
         bar.add(btnCategorySummary);
         bar.add(btnActiveLoans);
         bar.add(btnOverdue);
